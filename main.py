@@ -9,10 +9,15 @@ LINE = (
 )
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+def write_entry(path: str = "/output/entry.txt") -> None:
+    """Write the single excuse line, creating its folder if needed."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+
+
+def main() -> None:
+    write_entry()
 
 
 if __name__ == "__main__":
